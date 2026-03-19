@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarisTex - Dossier Maestro de Propiedad Industrial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-gold: #c5a059;
+            --accent-blue: #1e3a8a;
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --impi-red: #691c32;
+            --slide-width: 1280px;
+            --slide-height: 720px;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+        
+        body {
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        /* Botón de Descarga Flotante */
+        #downloadBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        #downloadBtn:hover { transform: scale(1.05); background: #fff; }
+
+        .slide-deck {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            padding: 40px 0;
+        }
+
+        .slide {
+            width: var(--slide-width);
+            height: var(--slide-height);
+            background-color: var(--bg-color);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+            border: 1px solid #1a1a1a;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold), var(--impi-red));
+        }
+
+        .corner-info {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--accent-gold);
+            opacity: 0.7;
+            text-align: right;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 85px; margin: 0; color: #fff; line-height: 0.9; }
+        h1 span { color: var(--accent-gold); }
+
+        .section-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-tag::after { content: ''; height: 1px; width: 100px; background: var(--accent-gold); }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 300;
+            margin-top: 10px;
+            border-left: 5px solid var(--accent-gold);
+            padding-left: 20px;
+            line-height: 1;
+        }
+        h2 strong { font-weight: 700; color: var(--accent-gold); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; flex-grow: 1; align-items: start; margin-top: 20px; }
+        
+        .legal-pane {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            padding: 25px;
+            border-radius: 4px;
+            height: 100%;
+        }
+
+        .bullet-point { margin-bottom: 12px; font-size: 15px; display: flex; gap: 10px; color: var(--text-main); line-height: 1.4; }
+        .bullet-point i { color: var(--accent-gold); margin-top: 3px; font-size: 14px; min-width: 20px; }
+
+        .comparison-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .comparison-table th { background: #111; color: var(--accent-gold); padding: 12px; text-align: left; font-size: 11px; letter-spacing: 2px; border-bottom: 2px solid var(--accent-gold); }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #1a1a1a; font-size: 13px; line-height: 1.4; vertical-align: top; }
+
+        .article-highlight {
+            background: rgba(30, 58, 138, 0.1);
+            border: 1px solid var(--accent-blue);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .article-num { font-weight: 700; color: var(--accent-gold); display: block; margin-bottom: 5px; font-size: 14px; }
+
+        .slide-footer { margin-top: auto; display: flex; justify-content: space-between; font-size: 10px; color: var(--text-dim); border-top: 1px solid #222; padding-top: 15px; }
+
+        .marcia-recreation {
+            background: #fdfdfd;
+            border-radius: 8px;
+            padding: 20px;
+            color: #333;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            font-family: sans-serif;
+            position: relative;
+        }
+
+        .qa-card { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 4px; margin-bottom: 15px; border: 1px solid #333; }
+        .qa-card strong { color: var(--accent-gold); display: block; margin-bottom: 8px; font-size: 16px; border-bottom: 1px solid #222; padding-bottom: 5px; }
+        .qa-card p { margin: 0; font-size: 14px; color: var(--text-dim); }
+
+        @media print { #downloadBtn { display: none; } }
+    </style>
+</head>
+<body>
+
+<button id="downloadBtn" onclick="downloadPresentation()">
+    <i class="fa-solid fa-file-export"></i> Descargar Dossier Corporativo
+</button>
+
+<div class="slide-deck">
+
+    <!-- SLIDE 1: PORTADA EJECUTIVA -->
+    <div class="slide">
+        <div class="corner-info">EXPOSICIÓN: PROPIEDAD INDUSTRIAL<br>CIUDAD DE MÉXICO, 2024</div>
+        <div style="margin-top: auto; margin-bottom: auto;">
+            <span class="section-tag">Análisis de Activos Intangibles</span>
+            <h1>Solaris<span>Tex</span>®</h1>
+            <div style="height: 2px; width: 400px; background: var(--accent-gold); margin: 30px 0;"></div>
+            <p style="font-size: 32px; font-weight: 300; letter-spacing: 2px; color: var(--accent-gold);">
+                ESTRATEGIA DE BLINDAJE JURÍDICO 360°
+            </p>
+            <p style="color: var(--text-dim); font-size: 18px; max-width: 800px; line-height: 1.7; margin-top: 20px;">
+                Implementación de protocolos de protección dual: Marca Mixta bajo el Principio de Especialidad y Patente de Invención fundamentada en la actividad inventiva del proceso de extrusión gaseosa.
+            </p>
+        </div>
+        <div class="slide-footer">
+            <span>Jimenez, Serna Diego | Gonzalez, Robles Eduardo | Mendez, Maldonado Arath</span>
+            <span>Titular: SolarisTex Innovaciones S.A. de C.V.</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: DIFERENCIA JURÍDICA: MARCA VS PATENTE -->
+    <div class="slide">
+        <span class="section-tag">01. Fundamentación Teórica</span>
+        <h2>Naturaleza de los <strong>Derechos de Propiedad</strong></h2>
+        <div class="grid-2">
+            <div class="legal-pane">
+                <h3 style="color: var(--accent-gold); margin-top: 0; font-size: 20px;">LA MARCA (Signo Distintivo)</h3>
+                <p style="font-size: 13px;">Protege el <strong>Goodwill</strong> y la identidad. Es un derecho de ocupación comercial.</p>
+                <div class="article-highlight">
+                    <span class="article-num">Art. 170 LFPPI</span>
+                    <p style="font-size: 12px;">"Signo perceptible que distingue productos de su misma especie". SolarisTex es una marca mixta (Denominación + Isotipo).</p>
+                </div>
+                <div class="bullet-point"><i class="fa-solid fa-clock"></i> <span><strong>Vigencia:</strong> 10 años renovables para siempre.</span></div>
+                <div class="bullet-point"><i class="fa-solid fa-scale-balanced"></i> <span><strong>Función:</strong> Garantía de calidad y origen ante el consumidor.</span></div>
+            </div>
+            <div class="legal-pane">
+                <h3 style="color: var(--impi-red); margin-top: 0; font-size: 20px;">LA PATENTE (Invención)</h3>
+                <p style="font-size: 13px;">Protege el <strong>Saber Hacer</strong>. Es un monopolio estatal a cambio de divulgación.</p>
+                <div class="article-highlight" style="border-color: var(--impi-red);">
+                    <span class="article-num">Art. 45 LFPPI</span>
+                    <p style="font-size: 12px;">"Creación humana que transforma materia/energía para satisfacer necesidades". SolarisTex es un proceso industrial único.</p>
+                </div>
+                <div class="bullet-point"><i class="fa-solid fa-ban"></i> <span><strong>Vigencia:</strong> 20 años improrrogables (Pasa a dominio público).</span></div>
+                <div class="bullet-point"><i class="fa-solid fa-flask"></i> <span><strong>Requisito:</strong> Novedad mundial y actividad inventiva sustancial.</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: POR QUÉ AMBOS? EL BLINDAJE INTEGRAL -->
+    <div class="slide">
+        <span class="section-tag">02. Estrategia Corporativa</span>
+        <h2>¿Por qué SolarisTex requiere <strong>Protección Dual</strong>?</h2>
+        <div class="grid-2">
+            <div>
+                <p style="font-size: 16px;">Una empresa tecnológica no puede depender de una sola figura jurídica. Si solo patentamos:</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li class="bullet-point"><i class="fa-solid fa-triangle-exclamation"></i> <span>En 20 años cualquiera fabricaría la tela sin obstáculos.</span></li>
+                    <li class="bullet-point"><i class="fa-solid fa-triangle-exclamation"></i> <span>No habría lealtad al nombre ni distinción visual.</span></li>
+                </ul>
+                <p style="font-size: 16px; margin-top: 20px;">Al sumar la <strong>Marca Registrada®</strong>:</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li class="bullet-point"><i class="fa-solid fa-shield-check"></i> <span>Cuando la patente venza, los clientes seguirán pidiendo "SolarisTex" por su reputación de marca.</span></li>
+                    <li class="bullet-point"><i class="fa-solid fa-shield-check"></i> <span>Creamos un activo financiero valorizable y embargable (Art. 175).</span></li>
+                </ul>
+            </div>
+            <div class="legal-pane" style="background: rgba(197, 160, 89, 0.05);">
+                <h3 style="color: var(--accent-gold); margin-top: 0;">La Clave: El Secreto Industrial</h3>
+                <p style="font-size: 13px; color: var(--text-dim);">Conforme al <strong>Art. 163</strong>, SolarisTex guarda bajo secreto los ajustes de presión de nitrógeno y las proporciones exactas del masterbatch. Esto complementa la patente: la patente dice "qué", el secreto guarda el "cómo exacto".</p>
+                <div style="text-align: center; margin-top: 20px;">
+                    <i class="fa-solid fa-vault" style="font-size: 60px; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: CLASIFICACIÓN DE NIZA: ANÁLISIS PROFUNDO -->
+    <div class="slide">
+        <span class="section-tag">03. Clasificación Internacional</span>
+        <h2>El Rigor de la <strong>Clasificación de Niza</strong></h2>
+        <div class="grid-2">
+            <div class="legal-pane">
+                <span class="article-num">Clase 24: La Base Industrial</span>
+                <p style="font-size: 14px;"><strong>Contenido:</strong> Tejidos y productos textiles; materias plásticas en sustitución de tejidos.</p>
+                <p style="font-size: 12px; color: var(--text-dim); margin-top: 10px;">Esta clase protege a SolarisTex como <strong>Insumo</strong>. Si un competidor registra una tela llamada "Solaris", está invadiendo nuestra esfera de protección absoluta.</p>
+            </div>
+            <div class="legal-pane" style="border-color: var(--accent-blue);">
+                <span class="article-num">Clase 40: El Servicio Industrial</span>
+                <p style="font-size: 14px;"><strong>Contenido:</strong> Tratamiento de materiales; servicios de fabricación de fibras por encargo.</p>
+                <p style="font-size: 12px; color: var(--text-dim); margin-top: 10px;">Protege nuestro modelo de <strong>Maquila Tecnológica</strong>. Permite que otras empresas nos envíen sus telas para que nosotros las "activemos" con nuestra patente.</p>
+            </div>
+        </div>
+        <div class="article-highlight" style="margin-top: 30px;">
+            <p style="margin: 0; font-size: 14px;"><strong>Principio de Especialidad:</strong> La marca solo se protege para los productos o servicios de la clase seleccionada. Por ello, seleccionamos Clases 24 y 40 para blindar tanto el producto como el proceso de manufactura.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: EVIDENCIA MARCIA (RECREACIÓN TÉCNICA) -->
+    <div class="slide">
+        <span class="section-tag">04. Estudio de Anterioridades</span>
+        <h2>Factibilidad de Registro: <strong>Análisis MARCIA</strong></h2>
+        <div class="grid-2">
+            <div class="marcia-recreation">
+                <div style="background: #691c32; color: #fff; padding: 10px; font-size: 11px; display: flex; justify-content: space-between;">
+                    <strong>SECRETARÍA DE ECONOMÍA | IMPI</strong>
+                    <span>Consulta de Marcas MARCIA v3.0</span>
+                </div>
+                <div style="padding: 15px; border: 1px solid #e2e8f0; margin-top: 10px;">
+                    <p style="font-size: 10px; margin-bottom: 5px; color: #64748b;">Denominación a buscar:</p>
+                    <div style="border: 1px solid #cbd5e1; padding: 8px; font-weight: 700; color: #0f172a; font-size: 14px;">solaris tex</div>
+                    <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; text-align: center;">
+                        <i class="fa-solid fa-folder-open" style="color: #cbd5e1; font-size: 35px; margin-bottom: 10px;"></i>
+                        <h4 style="margin: 0; color: #1e293b;">Sin registros encontrados</h4>
+                        <p style="font-size: 11px; color: #64748b; margin-top: 5px;">No se encontró información fonética ni figurativa para "solaris tex" en la Clase 24.</p>
+                    </div>
+                </div>
+                <p style="color: #691c32; font-weight: 700; text-align: center; margin-top: 15px; font-size: 15px;">Total de registros = 0</p>
+            </div>
+            <div>
+                <h3 style="margin-top: 0;">Consecuencias Legales del Resultado</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li class="bullet-point"><i class="fa-solid fa-check-double"></i> <span><strong>Distintividad Adquirida:</strong> No existe riesgo de confusión (Art. 173 Fracc. XVIII).</span></li>
+                    <li class="bullet-point"><i class="fa-solid fa-check-double"></i> <span><strong>Prioridad:</strong> Podemos invocar el derecho de prioridad desde la fecha de solicitud.</span></li>
+                    <li class="bullet-point"><i class="fa-solid fa-check-double"></i> <span><strong>Blindaje B2B:</strong> Garantía de exclusividad para nuestros socios industriales.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: EL INVENTO: ACTIVIDAD INVENTIVA -->
+    <div class="slide">
+        <span class="section-tag">05. Ingeniería y Patentabilidad</span>
+        <h2>¿Por qué es una <strong>Patente de Invención</strong>?</h2>
+        <div class="grid-2">
+            <div class="legal-pane">
+                <p style="font-size: 16px;">La LFPPI exige 3 requisitos para la Patente:</p>
+                <table class="comparison-table">
+                    <tr>
+                        <td><strong>Novedad</strong></td>
+                        <td>No existe el proceso de inyección de Nitrógeno en dado de extrusión bicomponente.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Actividad Inventiva</strong></td>
+                        <td>La solución a la degradación del pigmento a 265°C no es obvia para un experto.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aplicación Industrial</strong></td>
+                        <td>La tela se puede producir en cualquier planta de hilatura de polímeros.</td>
+                    </tr>
+                </table>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 250px; height: 250px; border: 8px solid var(--accent-blue); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; position: relative; background: radial-gradient(circle, #1a1a1a, #000);">
+                    <div style="width: 80px; height: 80px; background: var(--accent-gold); border-radius: 50%; box-shadow: 0 0 40px var(--accent-gold); display: flex; align-items: center; justify-content: center; color: #000; font-weight: 700; font-size: 9px; text-align: center;">PIGMENTO<br>STX-IV</div>
+                    <div style="position: absolute; top: -15px; background: var(--bg-color); border: 1px solid var(--accent-blue); padding: 5px 10px; font-size: 10px;">VAINA DE POLIAMIDA 6.6</div>
+                </div>
+                <p style="margin-top: 20px; font-weight: 700; font-size: 14px; color: var(--accent-gold);">Innovación de Composición y Proceso</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: DUDAS DEL SALÓN (PARTE 1) -->
+    <div class="slide">
+        <span class="section-tag">06. Resolución de Controversias</span>
+        <h2>Preguntas Críticas y <strong>Dudas del Salón</strong> (P1)</h2>
+        <div class="grid-2" style="align-items: start;">
+            <div class="qa-card">
+                <strong>¿Qué protege realmente la Clase 24?</strong>
+                <p>Protege la tela como <strong>insumo industrial</strong>. Evita que otro fabricante venda rollos de tela con el nombre SolarisTex. No protege la marca de ropa (esa sería Clase 25), pero al ser dueños del insumo, controlamos la cadena de valor desde el origen.</p>
+            </div>
+            <div class="qa-card">
+                <strong>¿Si cambio un 1% la fórmula, puedo evadir su patente?</strong>
+                <p>No. Bajo la <strong>Doctrina de Equivalentes</strong> del IMPI, si el cambio no altera la función técnica principal ni el resultado, se considera una infracción a la patente. Nuestro pliego de reivindicaciones está redactado para cubrir rangos de concentración.</p>
+            </div>
+        </div>
+        <div class="qa-card" style="margin-top: 20px;">
+            <strong>¿Por qué no registrarlo como Diseño Industrial en lugar de Patente?</strong>
+            <p>Porque el Diseño Industrial (Art. 65) solo protege la <strong>apariencia ornamental</strong> (cómo se ve la trama). SolarisTex tiene una función técnica (cambio químico). Los cambios funcionales NO se protegen con diseño, se protegen con patente o modelo de utilidad.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: DUDAS DEL SALÓN (PARTE 2) -->
+    <div class="slide">
+        <span class="section-tag">07. Resolución de Controversias</span>
+        <h2>Preguntas Críticas y <strong>Dudas del Salón</strong> (P2)</h2>
+        <div class="grid-2" style="align-items: start;">
+            <div class="qa-card">
+                <strong>¿Se puede registrar "SolarisTex" si alguien tiene "Solaris"?</strong>
+                <p>Sí, por el <strong>Principio de Especialidad</strong>. Si la marca previa es de paneles solares (Clase 9), no hay conflicto con telas (Clase 24). El consumidor no se confundirá al comprar un panel creyendo que es una tela.</p>
+            </div>
+            <div class="qa-card">
+                <strong>¿Qué sanciones hay por copiar SolarisTex?</strong>
+                <p>Bajo el <strong>Art. 386</strong>, el IMPI puede imponer multas de hasta 250,000 UMAs (aprox. 25 MDP) y clausura definitiva. Además, los inventores Jimenez, Gonzalez y Mendez pueden demandar el 40% de las ventas del infractor por daños y perjuicios.</p>
+            </div>
+        </div>
+        <div class="article-highlight" style="margin-top: 20px;">
+            <p style="margin: 0; font-size: 13px;"><strong>Dato Jurídico:</strong> Las marcas son bienes muebles. SolarisTex puede ser utilizada como garantía para créditos bancarios o ser rentada (licenciada) para generar regalías pasivas.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: CONCLUSIONES Y VALOR ACTIVO -->
+    <div class="slide">
+        <span class="section-tag">08. Cierre de Estrategia</span>
+        <h2>SolarisTex: <strong>Un Activo de Alto Valor</strong></h2>
+        <div class="grid-2">
+            <div class="legal-pane">
+                <p style="font-size: 16px;">La soberanía tecnológica de este proyecto se basa en:</p>
+                <div class="bullet-point"><i class="fa-solid fa-shield"></i> <span>Blindaje Marcal (Niza 24) contra confusión comercial.</span></div>
+                <div class="bullet-point"><i class="fa-solid fa-shield"></i> <span>Patente de Proceso contra copia técnica.</span></div>
+                <div class="bullet-point"><i class="fa-solid fa-shield"></i> <span>Secreto Industrial contra espionaje corporativo.</span></div>
+            </div>
+            <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-stamp" style="font-size: 120px; color: var(--accent-gold);"></i>
+                <p style="margin-top: 20px; font-weight: 700; letter-spacing: 3px;">SEGURIDAD JURÍDICA TOTAL</p>
+            </div>
+        </div>
+        <p style="font-size: 12px; color: var(--text-dim); text-align: center; margin-top: 20px; border-top: 1px solid #333; padding-top: 15px;">
+            Expediente Maestra de Propiedad Industrial | Ciudad de México | 2024
+        </p>
+    </div>
+
+    <!-- SLIDE 10: CIERRE -->
+    <div class="slide" style="align-items: center; justify-content: center; text-align: center;">
+        <span class="section-tag">Espacio de Coloquio</span>
+        <h1 style="font-size: 130px;">¿Dudas?</h1>
+        <div style="margin-top: 40px;">
+            <p style="font-size: 22px; color: var(--accent-gold);"><strong>Jimenez, Diego | Gonzalez, Eduardo | Mendez, Arath</strong></p>
+            <p style="color: var(--text-dim); font-size: 16px;">Expertos en Innovación y Blindaje de Propiedad Industrial</p>
+        </div>
+        <div style="margin-top: 60px;">
+            <img src="https://www.gob.mx/cms/uploads/action_program/main_image/26181/post_Logo_IMPI.jpg" alt="Logo IMPI" style="height: 50px; filter: grayscale(1) brightness(200%);">
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function downloadPresentation() {
+        const htmlContent = document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SolarisTex_Exposicion_Maestra_Industrial.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>
